@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abraham &amp; Favour — Holy Matrimony (27.03.2027)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#FAF6EE',
+            parchmentDeep: '#F2EAD9',
+            gold: '#C9A45C',
+            goldLight: '#DFC07A',
+            goldDark: '#9A7633',
+            coffee: '#3A261B',
+            coffeeMuted: '#684B3A',
+            emerald: '#0E4B36',
+            emeraldLight: '#17684C',
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg-parchment: #FAF6EE;
+      --bg-card: #FFFDF9;
+      --gold: #C9A45C;
+      --gold-light: #DFC07A;
+      --gold-dark: #9A7633;
+      --coffee: #3A261B;
+      --coffee-muted: #684B3A;
+      --emerald: #0E4B36;
+      --emerald-light: #17684C;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #EFE8D8;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: var(--coffee);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(201, 164, 92, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(14, 75, 54, 0.12), transparent 38%),
+        #EFE8D8;
+      overflow-x: hidden;
+    }
+
+    .font-serif-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Mobile invitation card shell */
+    .invite-shell {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background-color: var(--bg-parchment);
+      background-image:
+        radial-gradient(circle at 0% 0%, rgba(14, 75, 54, 0.08) 0%, transparent 36%),
+        radial-gradient(circle at 100% 0%, rgba(201, 164, 92, 0.15) 0%, transparent 38%),
+        radial-gradient(circle at 0% 100%, rgba(201, 164, 92, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 100% 100%, rgba(14, 75, 54, 0.08) 0%, transparent 36%),
+        repeating-linear-gradient(
+          45deg,
+          rgba(201, 164, 92, 0.035) 0px,
+          rgba(201, 164, 92, 0.035) 2px,
+          transparent 2px,
+          transparent 11px
+        );
+      position: relative;
+      box-shadow: 0 24px 60px rgba(58, 38, 27, 0.18);
+    }
+
+    /* Ornate double border card style */
+    .gold-card {
+      background: linear-gradient(180deg, #FFFDF9 0%, #FBF6EC 100%);
+      border: 1.5px solid rgba(201, 164, 92, 0.72);
+      box-shadow:
+        inset 0 0 0 4px #FFFDF9,
+        inset 0 0 0 5px rgba(14, 75, 54, 0.24),
+        0 10px 28px rgba(58, 38, 27, 0.06);
+      border-radius: 22px;
+      position: relative;
+    }
+
+    /* Wax seal styling */
+    .wax-seal-btn {
+      width: 96px;
+      height: 96px;
+      border-radius: 9999px;
+      background:
+        radial-gradient(circle at 30% 28%, #1C7757 0%, #0E4B36 68%, #072E21 100%);
+      border: 3px solid #DFC07A;
+      box-shadow:
+        0 0 0 4px rgba(201, 164, 92, 0.28),
+        0 12px 26px rgba(7, 46, 33, 0.35),
+        inset 0 2px 4px rgba(255, 245, 214, 0.45),
+        inset 0 -4px 8px rgba(4, 24, 17, 0.65);
+      color: #FBF6EA;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      cursor: pointer;
+    }
+
+    .wax-seal-btn:hover {
+      transform: scale(1.05);
+      box-shadow:
+        0 0 0 6px rgba(201, 164, 92, 0.35),
+        0 16px 32px rgba(7, 46, 33, 0.42),
+        inset 0 2px 4px rgba(255, 245, 214, 0.55),
+        inset 0 -4px 8px rgba(4, 24, 17, 0.65);
+    }
+
+    .wax-seal-btn:active {
+      transform: scale(0.96);
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-5px);
+      }
+    }
+
+    .seal-float {
+      animation: gentleFloat 3.4s ease-in-out infinite;
+    }
+
+    /* Envelope flap & reveal transition */
+    .envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(201, 164, 92, 0.22), transparent 55%),
+        rgba(34, 22, 15, 0.72);
+      backdrop-filter: blur(6px);
+      transition: opacity 0.65s ease, visibility 0.65s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-overlay.is-opening {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-28px) scale(0.98);
+      pointer-events: none;
+    }
+
+    .envelope-card {
+      width: 100%;
+      max-width: 410px;
+      background: linear-gradient(170deg, #FFFDF8 0%, #F7EFE0 100%);
+      border: 2px solid #C9A45C;
+      border-radius: 26px;
+      box-shadow:
+        inset 0 0 0 5px rgba(14, 75, 54, 0.16),
+        0 28px 65px rgba(0, 0, 0, 0.38);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .envelope-flap {
+      background: linear-gradient(180deg, #F3E8D2 0%, #EADBC0 100%);
+      border-bottom: 1.5px solid rgba(201, 164, 92, 0.65);
+      clip-path: polygon(0 0, 100% 0, 50% 62%);
+      height: 155px;
+      width: 100%;
+      transform-origin: top center;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+    }
+
+    .envelope-overlay.is-opening .envelope-flap {
+      transform: rotateX(160deg);
+      opacity: 0.2;
+    }
+
+    /* Scroll reveal animations */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Ornate gold swatch ring */
+    .swatch-ornate-ring {
+      width: 74px;
+      height: 74px;
+      border-radius: 9999px;
+      padding: 7px;
+      background: conic-gradient(
+        from 20deg,
+        #DFC07A 0deg,
+        #9A7633 75deg,
+        #F3E2B3 145deg,
+        #C9A45C 230deg,
+        #8E6B2B 300deg,
+        #DFC07A 360deg
+      );
+      box-shadow:
+        0 8px 18px rgba(58, 38, 27, 0.14),
+        inset 0 1px 2px rgba(255, 255, 255, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .swatch-inner-bezel {
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      padding: 3px;
+      background: #FFFDF9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 1px 4px rgba(58, 38, 27, 0.25);
+    }
+
+    .swatch-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Toast / notification banner (never alert) */
+    .toast-banner {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      z-index: 60;
+      max-width: 90vw;
+      background: #0E4B36;
+      color: #FAF6EE;
+      border: 1px solid #DFC07A;
+      border-radius: 9999px;
+      padding: 10px 18px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: 0 12px 28px rgba(14, 75, 54, 0.35);
+      opacity: 0;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .toast-banner.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <!-- Toast Message Box -->
+  <div id="toastMessage" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <!-- Opening Wax-Seal Envelope Overlay -->
+  <div id="envelopeOverlay" class="envelope-overlay" role="dialog" aria-modal="true" aria-label="Wedding Invitation Envelope">
+    <div class="envelope-card">
+      <div class="envelope-flap" aria-hidden="true"></div>
+
+      <!-- Botanical Corners on Envelope -->
+      <svg class="w-12 h-12 absolute top-3 left-3 text-gold pointer-events-none opacity-80" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+        <path d="M6 52C6 22 24 6 52 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M14 14C10 8 12 4 17 6C21 8 19 13 14 14Z" fill="#0E4B36" />
+        <path d="M14 14C8 17 5 15 7 10C9 6 14 9 14 14Z" fill="#0E4B36" />
+        <circle cx="15" cy="15" r="3" fill="#DFC07A" stroke="#9A7633" stroke-width="1" />
+      </svg>
+      <svg class="w-12 h-12 absolute top-3 right-3 text-gold pointer-events-none opacity-80 scale-x-[-1]" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+        <path d="M6 52C6 22 24 6 52 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M14 14C10 8 12 4 17 6C21 8 19 13 14 14Z" fill="#0E4B36" />
+        <path d="M14 14C8 17 5 15 7 10C9 6 14 9 14 14Z" fill="#0E4B36" />
+        <circle cx="15" cy="15" r="3" fill="#DFC07A" stroke="#9A7633" stroke-width="1" />
+      </svg>
+
+      <div class="px-6 pb-8 -mt-10 text-center relative z-10">
+        <!-- Wax Seal Button -->
+        <button
+          id="openSealBtn"
+          type="button"
+          class="wax-seal-btn seal-float mx-auto flex flex-col items-center justify-center focus:outline-none focus:ring-2 focus:ring-goldLight"
+          aria-label="Open wedding invitation seal"
+        >
+          <span class="font-serif-display text-2xl font-bold tracking-wider leading-none">A&amp;F</span>
+          <span class="text-[9px] uppercase tracking-[0.22em] text-goldLight mt-1">Open</span>
+        </button>
+
+        <p class="mt-5 text-[11px] uppercase tracking-[0.28em] text-emerald font-semibold">
+          ◆ Holy Matrimony ◆
+        </p>
+        <h1 class="font-serif-display text-3xl sm:text-4xl font-semibold text-coffee mt-1.5 leading-tight">
+          Abraham &amp; Favour
+        </h1>
+        <p class="text-xs uppercase tracking-[0.22em] text-goldDark font-semibold mt-2">
+          Saturday, 27th March 2027 • Makurdi
+        </p>
+        <p class="text-xs text-coffeeMuted mt-4 max-w-[270px] mx-auto leading-relaxed">
+          Tap the wax seal above to unseal your personal wedding invitation.
+        </p>
+
+        <button
+          id="openInvitationLink"
+          type="button"
+          class="mt-5 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-emerald hover:bg-emeraldLight text-parchment text-xs font-semibold uppercase tracking-[0.18em] shadow-md transition"
+        >
+          <span>Unseal Invitation</span>
+          <span aria-hidden="true">✦</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Vertical Mobile Invitation Container -->
+  <main id="invitationContent" class="invite-shell pb-10">
+    <!-- Top Floating Controls Bar -->
+    <header class="sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-parchment/90 backdrop-blur-md border-b border-gold/30">
+      <button
+        id="reopenSealBtn"
+        type="button"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald bg-white/80 hover:bg-white border border-gold/50 transition"
+        title="Show wax seal envelope again"
+      >
+        <span aria-hidden="true"> wax </span>
+        <span>Reopen Seal</span>
+      </button>
+
+      <div class="font-serif-display text-lg font-bold tracking-widest text-emerald">
+        A&amp;F
+      </div>
+
+      <button
+        id="soundToggleBtn"
+        type="button"
+        aria-pressed="false"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-[0.14em] text-coffee bg-white/80 hover:bg-white border border-gold/50 transition"
+        title="Toggle gentle harp chime"
+      >
+        <svg id="soundIconOff" class="w-3.5 h-3.5 text-goldDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" />
+          <line x1="23" y1="9" x2="17" y2="15" />
+          <line x1="17" y1="9" x2="23" y2="15" />
+        </svg>
+        <svg id="soundIconOn" class="w-3.5 h-3.5 text-emerald hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+        </svg>
+        <span id="soundLabel">Chime Off</span>
+      </button>
+    </header>
+
+    <div class="px-4 sm:px-5 pt-4 space-y-6">
+      <!-- 1. HERO INVITATION CARD -->
+      <section class="gold-card p-5 sm:p-6 text-center reveal-on-scroll">
+        <!-- Corner Botanical Floral Garlands (4 corners) -->
+        <svg class="w-12 h-12 absolute top-2 left-2 text-gold pointer-events-none" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M6 54C6 23 23 6 54 6" stroke="#C9A45C" stroke-width="1.4" stroke-linecap="round" />
+          <path d="M12 46C14 26 26 14 46 12" stroke="#0E4B36" stroke-width="1" stroke-linecap="round" opacity="0.7" />
+          <path d="M18 18C13 12 14 7 19 8C23 9 22 14 18 18Z" fill="#0E4B36" />
+          <path d="M18 18C12 21 8 19 10 14C12 10 16 13 18 18Z" fill="#17684C" />
+          <circle cx="17" cy="17" r="4.5" fill="#DFC07A" stroke="#9A7633" stroke-width="1" />
+          <circle cx="17" cy="17" r="1.8" fill="#9A7633" />
+        </svg>
+        <svg class="w-12 h-12 absolute top-2 right-2 text-gold pointer-events-none scale-x-[-1]" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M6 54C6 23 23 6 54 6" stroke="#C9A45C" stroke-width="1.4" stroke-linecap="round" />
+          <path d="M12 46C14 26 26 14 46 12" stroke="#0E4B36" stroke-width="1" stroke-linecap="round" opacity="0.7" />
+          <path d="M18 18C13 12 14 7 19 8C23 9 22 14 18 18Z" fill="#0E4B36" />
+          <path d="M18 18C12 21 8 19 10 14C12 10 16 13 18 18Z" fill="#17684C" />
+          <circle cx="17" cy="17" r="4.5" fill="#DFC07A" stroke="#9A7633" stroke-width="1" />
+          <circle cx="17" cy="17" r="1.8" fill="#9A7633" />
+        </svg>
+        <svg class="w-12 h-12 absolute bottom-2 left-2 text-gold pointer-events-none scale-y-[-1]" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M6 54C6 23 23 6 54 6" stroke="#C9A45C" stroke-width="1.4" stroke-linecap="round" />
+          <path d="M12 46C14 26 26 14 46 12" stroke="#0E4B36" stroke-width="1" stroke-linecap="round" opacity="0.7" />
+          <path d="M18 18C13 12 14 7 19 8C23 9 22 14 18 18Z" fill="#0E4B36" />
+          <path d="M18 18C12 21 8 19 10 14C12 10 16 13 18 18Z" fill="#17684C" />
+          <circle cx="17" cy="17" r="4.5" fill="#DFC07A" stroke="#9A7633" stroke-width="1" />
+          <circle cx="17" cy="17" r="1.8" fill="#9A7633" />
+        </svg>
+        <svg class="w-12 h-12 absolute bottom-2 right-2 text-gold pointer-events-none scale-[-1]" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M6 54C6 23 23 6 54 6" stroke="#C9A45C" stroke-width="1.4" stroke-linecap="round" />
+          <path d="M12 46C14 26 26 14 46 12" stroke="#0E4B36" stroke-width="1" stroke-linecap="round" opacity="0.7" />
+          <path d="M18 18C13 12 14 7 19 8C23 9 22 14 18 18Z" fill="#0E4B36" />
+          <path d="M18 18C12 21 8 19 10 14C12 10 16 13 18 18Z" fill="#17684C" />
+          <circle cx="17" cy="17" r="4.5" fill="#DFC07A" stroke="#9A7633" stroke-width="1" />
+          <circle cx="17" cy="17" r="1.8" fill="#9A7633" />
+        </svg>
+
+        <!-- Love Birds & Botanical Crest -->
+        <svg class="w-40 h-12 mx-auto mb-2" viewBox="0 0 200 60" fill="none" aria-label="Love birds and floral crest">
+          <path d="M20 46C44 42 62 33 78 25" stroke="#0E4B36" stroke-width="1.3" stroke-linecap="round" />
+          <path d="M180 46C156 42 138 33 122 25" stroke="#0E4B36" stroke-width="1.3" stroke-linecap="round" />
+          <ellipse cx="42" cy="39" rx="5" ry="2.2" transform="rotate(-22 42 39)" fill="#0E4B36" />
+          <ellipse cx="60" cy="32" rx="5" ry="2.2" transform="rotate(-22 60 32)" fill="#17684C" />
+          <ellipse cx="158" cy="39" rx="5" ry="2.2" transform="rotate(22 158 39)" fill="#0E4B36" />
+          <ellipse cx="140" cy="32" rx="5" ry="2.2" transform="rotate(22 140 32)" fill="#17684C" />
+          <!-- Left Love Bird -->
+          <path d="M68 30C70 21 79 19 84 24C88 28 85 35 78 37L65 40L70 33Z" fill="#C9A45C" stroke="#9A7633" stroke-width="1" />
+          <path d="M84 24L89 25L84 27Z" fill="#9A7633" />
+          <path d="M73 28C76 25 80 26 81 29" stroke="#FFFDF9" stroke-width="1.1" stroke-linecap="round" />
+          <!-- Right Love Bird -->
+          <path d="M132 30C130 21 121 19 116 24C112 28 115 35 122 37L135 40L130 33Z" fill="#C9A45C" stroke="#9A7633" stroke-width="1" />
+          <path d="M116 24L111 25L116 27Z" fill="#9A7633" />
+          <path d="M127 28C124 25 120 26 119 29" stroke="#FFFDF9" stroke-width="1.1" stroke-linecap="round" />
+          <!-- Heart Between Love Birds -->
+          <path d="M100 20C100 15 93 13 93 19C93 24 100 29 100 29C100 29 107 24 107 19C107 13 100 15 100 20Z" fill="#0E4B36" />
+        </svg>
+
+        <!-- Monogram Crest A&F -->
+        <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-emeraldLight via-emerald to-[#072E21] border-2 border-goldLight ring-4 ring-gold/25 flex items-center justify-center shadow-md">
+          <span class="font-serif-display text-2xl font-bold tracking-wider text-parchment select-none">
+            A&amp;F
+          </span>
+        </div>
+
+        <p class="mt-4 text-[11px] font-bold uppercase tracking-[0.28em] text-emerald">
+          ◆ Holy Matrimony ◆
+        </p>
+
+        <!-- Families -->
+        <div class="mt-3 px-2 space-y-1 text-coffee">
+          <p class="font-serif-display text-lg sm:text-xl font-semibold leading-snug">
+            Mr. &amp; Mrs. Livinus Ekpali
+          </p>
+          <p class="font-serif-display italic text-base text-goldDark font-semibold">&amp;</p>
+          <p class="font-serif-display text-lg sm:text-xl font-semibold leading-snug">
+            MWO &amp; Mrs. Nor Tivzenda Romoe (Rtd)
+          </p>
+        </div>
+
+        <!-- Invitation Wording -->
+        <p class="mt-4 text-sm text-coffeeMuted leading-relaxed max-w-[350px] mx-auto">
+          With joyful hearts and the blessings of God, together with our families, we warmly invite you to celebrate our wedding as we begin our journey to forever.
+        </p>
+
+        <!-- Couple Names & Interlocking Wedding Rings -->
+        <div class="my-5 py-4 px-3 rounded-2xl bg-parchment/85 border-y border-gold/65">
+          <h2 class="font-serif-display text-2xl sm:text-[26px] font-bold text-coffee leading-tight">
+            Abraham Ifuoulimresenere Ekpali
+          </h2>
+
+          <div class="my-2.5 flex items-center justify-center gap-3">
+            <span class="h-[1px] w-11 bg-gold/70"></span>
+            <svg class="w-11 h-7" viewBox="0 0 52 34" fill="none" aria-label="Interlocking wedding rings">
+              <circle cx="20" cy="19" r="9.5" stroke="#C9A45C" stroke-width="2.2" />
+              <circle cx="32" cy="19" r="9.5" stroke="#0E4B36" stroke-width="2.2" />
+              <!-- Diamond Accent -->
+              <polygon points="20,3 23,6.5 20,10 17,6.5" fill="#DFC07A" stroke="#9A7633" stroke-width="0.9" />
+            </svg>
+            <span class="h-[1px] w-11 bg-gold/70"></span>
+          </div>
+
+          <h2 class="font-serif-display text-2xl sm:text-[26px] font-bold text-coffee leading-tight">
+            Favour Doowuese Ameenor
+          </h2>
+        </div>
+
+        <!-- Date & Location Banner -->
+        <div class="rounded-xl bg-emerald text-parchment py-3 px-3 shadow-sm">
+          <p class="text-xs sm:text-[13px] font-bold tracking-[0.18em] uppercase text-goldLight">
+            SATURDAY, 27TH MARCH 2027
+          </p>
+          <p class="text-[11px] tracking-[0.2em] uppercase text-parchment/90 mt-1">
+            MAKURDI, BENUE STATE
+          </p>
+        </div>
+      </section>
+
+      <!-- 2. LIVE COUNTDOWN TIMER -->
+      <section class="gold-card p-5 text-center reveal-on-scroll" aria-labelledby="countdownHeading">
+        <p id="countdownHeading" class="text-[11px] font-bold uppercase tracking-[0.24em] text-emerald">
+          ✦ Counting Down To Forever ✦
+        </p>
+        <p class="font-serif-display italic text-lg text-coffeeMuted mt-0.5 mb-4">
+          Until We Say “I Do” • 11:00 AM WAT
+        </p>
+
+        <div class="grid grid-cols-4 gap-2">
+          <div class="rounded-xl bg-parchment border border-gold/50 py-2.5 px-1">
+            <div id="cdDays" class="font-serif-display text-2xl sm:text-3xl font-bold text-emerald leading-none">000</div>
+            <div class="text-[10px] font-semibold uppercase tracking-[0.14em] text-coffeeMuted mt-1">Days</div>
+          </div>
+          <div class="rounded-xl bg-parchment border border-gold/50 py-2.5 px-1">
+            <div id="cdHours" class="font-serif-display text-2xl sm:text-3xl font-bold text-emerald leading-none">00</div>
+            <div class="text-[10px] font-semibold uppercase tracking-[0.14em] text-coffeeMuted mt-1">Hours</div>
+          </div>
+          <div class="rounded-xl bg-parchment border border-gold/50 py-2.5 px-1">
+            <div id="cdMinutes" class="font-serif-display text-2xl sm:text-3xl font-bold text-emerald leading-none">00</div>
+            <div class="text-[10px] font-semibold uppercase tracking-[0.14em] text-coffeeMuted mt-1">Mins</div>
+          </div>
+          <div class="rounded-xl bg-parchment border border-gold/50 py-2.5 px-1">
+            <div id="cdSeconds" class="font-serif-display text-2xl sm:text-3xl font-bold text-goldDark leading-none">00</div>
+            <div class="text-[10px] font-semibold uppercase tracking-[0.14em] text-coffeeMuted mt-1">Secs</div>
+          </div>
+        </div>
+        <p id="countdownStatus" class="text-[11px] text-coffeeMuted mt-3">
+          Saturday, 27th March 2027 • Makurdi, Benue State
+        </p>
+      </section>
+
+      <!-- 3. ORDER OF EVENTS -->
+      <section class="gold-card p-5 reveal-on-scroll" aria-labelledby="eventsHeading">
+        <div class="text-center mb-4">
+          <span class="text-xs tracking-[0.25em] text-goldDark">❧ ✦ ☙</span>
+          <h2 id="eventsHeading" class="font-serif-display text-2xl font-bold uppercase tracking-[0.14em] text-emerald mt-0.5">
+            Order of Events
+          </h2>
+          <div class="w-16 h-[1px] bg-gold/70 mx-auto mt-2"></div>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Event 1: Church Wedding -->
+          <article class="rounded-2xl bg-parchment/90 border border-gold/50 p-4">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-full bg-emerald/10 border border-gold/60 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 2v4M10 4h4M12 6l-6 5v10h12V11l-6-5z" stroke="#0E4B36" stroke-width="1.7" stroke-linejoin="round" />
+                  <path d="M10 21v-5a2 2 0 0 1 4 0v5" stroke="#9A7633" stroke-width="1.7" />
+                </svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <span class="inline-block text-[11px] font-bold uppercase tracking-[0.16em] px-2.5 py-0.5 rounded-full bg-emerald text-parchment">
+                  11:00 AM
+                </span>
+                <h3 class="font-serif-display text-xl font-bold text-coffee mt-1.5 leading-snug">
+                  Church Wedding / Solemnization
+                </h3>
+                <p class="text-xs sm:text-sm text-coffeeMuted mt-1 leading-relaxed">
+                  Nigerian Air Force Protestant Church, Makurdi, Benue State
+                </p>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Nigerian+Air+Force+Protestant+Church+Makurdi+Benue+State"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald hover:text-emeraldLight underline underline-offset-4 decoration-gold"
+                >
+                  <span>View on Google Maps</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Event 2: Wedding Reception -->
+          <article class="rounded-2xl bg-parchment/90 border border-gold/50 p-4">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-full bg-gold/15 border border-gold/60 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M7 3h4l-1 8a2 2 0 0 1-2 2 2 2 0 0 1-2-2L7 3zm1 10v6m-2 0h4" stroke="#0E4B36" stroke-width="1.6" stroke-linecap="round" />
+                  <path d="M14 4h4l-1 7a2 2 0 0 1-2 2 2 2 0 0 1-2-2l1-7zm1 9v6m-2 0h4" stroke="#9A7633" stroke-width="1.6" stroke-linecap="round" />
+                  <path d="M12 2l.5 1 1 .5-1 .5-.5 1-.5-1-1-.5 1-.5z" fill="#C9A45C" />
+                </svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <span class="inline-block text-[11px] font-bold uppercase tracking-[0.16em] px-2.5 py-0.5 rounded-full bg-gold/25 text-coffee border border-gold/60">
+                  Immediately after the service
+                </span>
+                <h3 class="font-serif-display text-xl font-bold text-coffee mt-1.5 leading-snug">
+                  Wedding Reception
+                </h3>
+                <p class="text-xs sm:text-sm text-coffeeMuted mt-1 leading-relaxed">
+                  Nigerian Air Force Officers' Mess, Makurdi, Benue State
+                </p>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Nigerian+Air+Force+Officers+Mess+Makurdi+Benue+State"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald hover:text-emeraldLight underline underline-offset-4 decoration-gold"
+                >
+                  <span>View on Google Maps</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. OUR LOVE STORY -->
+      <section class="gold-card p-5 sm:p-6 text-center reveal-on-scroll" aria-labelledby="storyHeading">
+        <span class="text-xs tracking-[0.28em] text-goldDark">✦ ♥ ✦</span>
+        <h2 id="storyHeading" class="font-serif-display text-2xl font-bold uppercase tracking-[0.14em] text-emerald mt-0.5">
+          Our Love Story
+        </h2>
+        <div class="w-16 h-[1px] bg-gold/70 mx-auto mt-2 mb-4"></div>
+
+        <p class="text-sm text-coffee leading-[1.8] text-center">
+          Our love story is a beautiful reminder that the best things unfold in God's perfect timing. What began as a simple chat blossomed into a love rooted in Faith, trust, laughter, unwavering commitment, and genuine friendship. Through every season, He has been our guide, and today we joyfully celebrate the beautiful journey that has led us to forever. We are excited to begin this new chapter together and would be honored to have you share in our Joy.
+        </p>
+      </section>
+
+      <!-- 5. DRESS CODE & COLOURS OF THE DAY -->
+      <section class="gold-card p-5 sm:p-6 text-center reveal-on-scroll" aria-labelledby="colorsHeading">
+        <span class="text-xs tracking-[0.25em] text-goldDark">❖ ✦ ❖</span>
+        <h2 id="colorsHeading" class="font-serif-display text-xl sm:text-2xl font-bold uppercase tracking-[0.12em] text-emerald mt-0.5">
+          Dress Code &amp; Colours of the Day
+        </h2>
+        <div class="w-20 h-[1px] bg-gold/70 mx-auto mt-2 mb-5"></div>
+
+        <div class="grid grid-cols-2 gap-y-6 gap-x-4">
+          <!-- White -->
+          <div class="flex flex-col items-center">
+            <div class="swatch-ornate-ring">
+              <div class="swatch-inner-bezel">
+                <div class="swatch-fill" style="background: radial-gradient(circle at 30% 28%, #FFFFFF 0%, #F7F4EC 85%, #EAE3D2 100%);"></div>
+              </div>
+            </div>
+            <span class="mt-2.5 text-xs sm:text-sm font-bold tracking-wide text-coffee">White</span>
+          </div>
+
+          <!-- Coffee Brown -->
+          <div class="flex flex-col items-center">
+            <div class="swatch-ornate-ring">
+              <div class="swatch-inner-bezel">
+                <div class="swatch-fill" style="background: radial-gradient(circle at 30% 28%, #5D3B28 0%, #3A261B 75%, #22150E 100%);"></div>
+              </div>
+            </div>
+            <span class="mt-2.5 text-xs sm:text-sm font-bold tracking-wide text-coffee">Coffee Brown</span>
+          </div>
+
+          <!-- Champagne Gold -->
+          <div class="flex flex-col items-center">
+            <div class="swatch-ornate-ring">
+              <div class="swatch-inner-bezel">
+                <div class="swatch-fill" style="background: linear-gradient(135deg, #F0D99E 0%, #C9A45C 52%, #9A7633 100%);"></div>
+              </div>
+            </div>
+            <span class="mt-2.5 text-xs sm:text-sm font-bold tracking-wide text-coffee">Champagne Gold</span>
+          </div>
+
+          <!-- Emerald Green -->
+          <div class="flex flex-col items-center">
+            <div class="swatch-ornate-ring">
+              <div class="swatch-inner-bezel">
+                <div class="swatch-fill" style="background: radial-gradient(circle at 30% 28%, #1A6E50 0%, #0E4B36 75%, #06291D 100%);"></div>
+              </div>
+            </div>
+            <span class="mt-2.5 text-xs sm:text-sm font-bold tracking-wide text-coffee">Emerald Green</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. RSVP & INTERACTIVE CONFIRMATION -->
+      <section class="gold-card p-5 sm:p-6 reveal-on-scroll" aria-labelledby="rsvpHeading">
+        <div class="text-center mb-4">
+          <span class="text-xs tracking-[0.25em] text-goldDark">❧ ♥ ☙</span>
+          <h2 id="rsvpHeading" class="font-serif-display text-2xl font-bold uppercase tracking-[0.14em] text-emerald mt-0.5">
+            RSVP
+          </h2>
+          <p class="text-xs sm:text-sm text-coffee mt-1.5 font-medium">
+            Kindly confirm your attendance <span class="font-bold text-emerald underline decoration-gold underline-offset-4">on or before 15th March</span>:
+          </p>
+        </div>
+
+        <!-- Family Contacts with Quick Call & WhatsApp Actions -->
+        <div class="space-y-3 mb-5">
+          <div class="rounded-2xl bg-parchment border border-gold/50 p-3.5 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-[0.12em] text-emerald">
+                ♥ Bride's Family Contact
+              </p>
+              <p class="text-sm sm:text-base font-bold text-coffee mt-0.5 tracking-wide">
+                08108712733
+              </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <a
+                href="tel:08108712733"
+                class="px-3 py-1.5 rounded-full bg-white hover:bg-parchmentDeep border border-gold text-coffee text-xs font-semibold transition"
+              >
+                Call
+              </a>
+              <a
+                href="https://wa.me/2348108712733?text=Hello%2C%20warm%20greetings%20regarding%20Abraham%20%26%20Favour%27s%20wedding%20on%2027th%20March%202027."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3 py-1.5 rounded-full bg-emerald hover:bg-emeraldLight text-parchment text-xs font-semibold transition"
+              >
+                WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-parchment border border-gold/50 p-3.5 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-[0.12em] text-emerald">
+                ♥ Groom's Family Contact
+              </p>
+              <p class="text-sm sm:text-base font-bold text-coffee mt-0.5 tracking-wide">
+                09026065192
+              </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <a
+                href="tel:09026065192"
+                class="px-3 py-1.5 rounded-full bg-white hover:bg-parchmentDeep border border-gold text-coffee text-xs font-semibold transition"
+              >
+                Call
+              </a>
+              <a
+                href="https://wa.me/2349026065192?text=Hello%2C%20warm%20greetings%20regarding%20Abraham%20%26%20Favour%27s%20wedding%20on%2027th%20March%202027."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3 py-1.5 rounded-full bg-emerald hover:bg-emeraldLight text-parchment text-xs font-semibold transition"
+              >
+                WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive RSVP Confirmation Card/Form -->
+        <form id="rsvpForm" class="rounded-2xl bg-parchment/80 border border-gold/60 p-4 space-y-3.5">
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-coffee text-center">
+            Send Your RSVP Confirmation
+          </p>
+
+          <div>
+            <label for="guestName" class="block text-xs font-semibold text-coffee mb-1">
+              Your Full Name *
+            </label>
+            <input
+              id="guestName"
+              name="guestName"
+              type="text"
+              required
+              placeholder="e.g., Terver & Nguvan Doowuese"
+              class="w-full rounded-xl bg-white border border-gold/60 px-3.5 py-2.5 text-sm text-coffee placeholder:text-coffeeMuted/50 focus:outline-none focus:border-emerald"
+            />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="attendanceStatus" class="block text-xs font-semibold text-coffee mb-1">
+                Attendance
+              </label>
+              <select
+                id="attendanceStatus"
+                name="attendanceStatus"
+                class="w-full rounded-xl bg-white border border-gold/60 px-3 py-2.5 text-sm text-coffee focus:outline-none focus:border-emerald"
+              >
+                <option value="Joyfully Attending">Joyfully Attending</option>
+                <option value="Regretfully Unable to Attend">Unable to Attend</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="guestCount" class="block text-xs font-semibold text-coffee mb-1">
+                Number of Guests
+              </label>
+              <select
+                id="guestCount"
+                name="guestCount"
+                class="w-full rounded-xl bg-white border border-gold/60 px-3 py-2.5 text-sm text-coffee focus:outline-none focus:border-emerald"
+              >
+                <option value="1 Guest">1 Guest</option>
+                <option value="2 Guests">2 Guests</option>
+                <option value="3 Guests">3 Guests</option>
+                <option value="4 Guests">4 Guests</option>
+                <option value="5+ Guests">5+ Guests</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="familyRecipient" class="block text-xs font-semibold text-coffee mb-1">
+              Send Confirmation To
+            </label>
+            <select
+              id="familyRecipient"
+              name="familyRecipient"
+              class="w-full rounded-xl bg-white border border-gold/60 px-3 py-2.5 text-sm text-coffee focus:outline-none focus:border-emerald"
+            >
+              <option value="bride">Bride's Family (08108712733)</option>
+              <option value="groom">Groom's Family (09026065192)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="guestNote" class="block text-xs font-semibold text-coffee mb-1">
+              Prayer or Blessing (Optional)
+            </label>
+            <textarea
+              id="guestNote"
+              name="guestNote"
+              rows="2"
+              placeholder="Wishing Abraham & Favour God's continual grace..."
+              class="w-full rounded-xl bg-white border border-gold/60 px-3.5 py-2 text-sm text-coffee placeholder:text-coffeeMuted/50 focus:outline-none focus:border-emerald"
+            ></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+            <button
+              type="submit"
+              class="w-full py-2.5 px-4 rounded-xl bg-emerald hover:bg-emeraldLight text-parchment text-xs font-bold uppercase tracking-[0.14em] shadow-sm transition"
+            >
+              Send via WhatsApp
+            </button>
+            <button
+              id="copyRsvpBtn"
+              type="button"
+              class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-parchmentDeep text-coffee border border-gold text-xs font-bold uppercase tracking-[0.14em] transition"
+            >
+              Copy Message
+            </button>
+          </div>
+
+          <p id="rsvpPreview" class="hidden rounded-xl bg-white border border-gold/40 p-3 text-xs text-coffeeMuted leading-relaxed"></p>
+        </form>
+      </section>
+
+      <!-- 7. SPECIAL NOTES -->
+      <section class="gold-card p-5 sm:p-6 reveal-on-scroll" aria-labelledby="notesHeading">
+        <div class="text-center mb-3.5">
+          <span class="text-xs tracking-[0.25em] text-goldDark">✦ ❦ ✦</span>
+          <h2 id="notesHeading" class="font-serif-display text-2xl font-bold uppercase tracking-[0.14em] text-emerald mt-0.5">
+            Special Notes
+          </h2>
+          <div class="w-16 h-[1px] bg-gold/70 mx-auto mt-2"></div>
+        </div>
+
+        <ul class="space-y-3 text-xs sm:text-sm text-coffee leading-relaxed">
+          <li class="flex items-start gap-2.5">
+            <span class="text-goldDark font-bold mt-0.5 shrink-0" aria-hidden="true">✦</span>
+            <span>Your presence and prayers are the greatest gifts we could receive.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="text-goldDark font-bold mt-0.5 shrink-0" aria-hidden="true">✦</span>
+            <span>Kindly arrive early to be seated before the ceremony begins.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="text-goldDark font-bold mt-0.5 shrink-0" aria-hidden="true">✦</span>
+            <span>Reception follows immediately after the wedding service.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="text-goldDark font-bold mt-0.5 shrink-0" aria-hidden="true">✦</span>
+            <span>We look forward to celebrating this beautiful day with you.</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 8. SCRIPTURE BLESSING -->
+      <section class="gold-card p-5 sm:p-6 text-center reveal-on-scroll" aria-label="Scripture verse">
+        <div class="text-xs tracking-[0.25em] text-goldDark mb-2">❧ ♥ ☙</div>
+        <blockquote class="font-serif-display italic text-xl sm:text-2xl text-coffee leading-snug">
+          “Find a good spouse, you find a good life and even more: the <span class="not-italic font-bold text-emerald">FAVOUR</span> of God!”
+        </blockquote>
+        <p class="mt-3 text-xs font-bold uppercase tracking-[0.24em] text-goldDark">
+          PROVERBS 18:22
+        </p>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="pt-2 pb-4 text-center border-t border-gold/40">
+        <p class="font-serif-display text-lg font-semibold text-coffee tracking-wide">
+          Abraham &amp; Favour 27.03.2027
+        </p>
+        <p class="text-[11px] text-coffeeMuted mt-0.5">
+          Makurdi, Benue State • With Love &amp; Blessings
+        </p>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Toast helper (replaces native alert)
+      const toastEl = document.getElementById('toastMessage');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 2800);
+      }
+
+      // 1. Opening Wax-Seal Envelope Experience
+      const envelopeOverlay = document.getElementById('envelopeOverlay');
+      const openSealBtn = document.getElementById('openSealBtn');
+      const openInvitationLink = document.getElementById('openInvitationLink');
+      const reopenSealBtn = document.getElementById('reopenSealBtn');
+
+      function unsealInvitation() {
+        if (!envelopeOverlay) return;
+        envelopeOverlay.classList.add('is-opening');
+        triggerRevealCheck();
+      }
+
+      function reopenEnvelope() {
+        if (!envelopeOverlay) return;
+        envelopeOverlay.classList.remove('is-opening');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      if (openSealBtn) openSealBtn.addEventListener('click', unsealInvitation);
+      if (openInvitationLink) openInvitationLink.addEventListener('click', unsealInvitation);
+      if (reopenSealBtn) reopenSealBtn.addEventListener('click', reopenEnvelope);
+
+      // 2. Live Countdown Timer to Saturday, March 27, 2027 at 11:00 AM WAT (UTC+1)
+      // 2027-03-27T11:00:00+01:00
+      const weddingTargetMs = new Date('2027-03-27T11:00:00+01:00').getTime();
+      const cdDays = document.getElementById('cdDays');
+      const cdHours = document.getElementById('cdHours');
+      const cdMinutes = document.getElementById('cdMinutes');
+      const cdSeconds = document.getElementById('cdSeconds');
+      const countdownStatus = document.getElementById('countdownStatus');
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = weddingTargetMs - now;
+
+        if (diff <= 0) {
+          if (cdDays) cdDays.textContent = '000';
+          if (cdHours) cdHours.textContent = '00';
+          if (cdMinutes) cdMinutes.textContent = '00';
+          if (cdSeconds) cdSeconds.textContent = '00';
+          if (countdownStatus) {
+            countdownStatus.textContent = 'Today is the blessed day — Saturday, 27th March 2027!';
+          }
+          return;
+        }
+
+        const totalSeconds = Math.floor(diff / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        if (cdDays) cdDays.textContent = String(days).padStart(3, '0');
+        if (cdHours) cdHours.textContent = String(hours).padStart(2, '0');
+        if (cdMinutes) cdMinutes.textContent = String(minutes).padStart(2, '0');
+        if (cdSeconds) cdSeconds.textContent = String(seconds).padStart(2, '0');
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // 3. Scroll-Reveal Animations
+      const revealItems = Array.from(document.querySelectorAll('.reveal-on-scroll'));
+
+      function triggerRevealCheck() {
+        const triggerBottom = window.innerHeight * 0.94;
+        revealItems.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < triggerBottom) {
+            el.classList.add('is-visible');
+          }
+        });
+      }
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
+        );
+        revealItems.forEach((el) => observer.observe(el));
+      }
+
+      window.addEventListener('scroll', triggerRevealCheck, { passive: true });
+      window.addEventListener('resize', triggerRevealCheck, { passive: true });
+      setTimeout(triggerRevealCheck, 120);
+
+      // 4. Gentle Web Audio API Harp/Bell Chime Toggle (No external audio files)
+      const soundToggleBtn = document.getElementById('soundToggleBtn');
+      const soundLabel = document.getElementById('soundLabel');
+      const soundIconOn = document.getElementById('soundIconOn');
+      const soundIconOff = document.getElementById('soundIconOff');
+
+      let audioCtx = null;
+      let chimeInterval = null;
+      let isSoundOn = false;
+      let noteIndex = 0;
+
+      // Soft major-pentatonic / bridal chime frequencies (C5, E5, G5, A5, B5, G5)
+      const chimeNotes = [523.25, 659.25, 783.99, 880.0, 987.77, 783.99];
+
+      function playSoftChimeNote(freq) {
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return;
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.035, now + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.65);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now);
+          osc.stop(now + 1.7);
+        } catch (err) {
+          // Graceful fallback if audio context is blocked
+        }
+      }
+
+      function setSoundState(enable) {
+        isSoundOn = enable;
+        if (soundToggleBtn) {
+          soundToggleBtn.setAttribute('aria-pressed', String(enable));
+        }
+        if (soundLabel) {
+          soundLabel.textContent = enable ? 'Chime On' : 'Chime Off';
+        }
+        if (soundIconOn && soundIconOff) {
+          soundIconOn.classList.toggle('hidden', !enable);
+          soundIconOff.classList.toggle('hidden', enable);
+        }
+
+        clearInterval(chimeInterval);
+        chimeInterval = null;
+
+        if (enable) {
+          playSoftChimeNote(chimeNotes[noteIndex % chimeNotes.length]);
+          noteIndex += 1;
+          chimeInterval = setInterval(() => {
+            if (isSoundOn) {
+              playSoftChimeNote(chimeNotes[noteIndex % chimeNotes.length]);
+              noteIndex += 1;
+            }
+          }, 2200);
+          showToast('Gentle chime enabled');
+        } else {
+          showToast('Chime muted');
+        }
+      }
+
+      if (soundToggleBtn) {
+        soundToggleBtn.addEventListener('click', () => {
+          setSoundState(!isSoundOn);
+        });
+      }
+
+      // 5. Interactive RSVP Confirmation Builder (WhatsApp + Copy)
+      const rsvpForm = document.getElementById('rsvpForm');
+      const guestNameInput = document.getElementById('guestName');
+      const attendanceSelect = document.getElementById('attendanceStatus');
+      const guestCountSelect = document.getElementById('guestCount');
+      const familyRecipientSelect = document.getElementById('familyRecipient');
+      const guestNoteInput = document.getElementById('guestNote');
+      const copyRsvpBtn = document.getElementById('copyRsvpBtn');
+      const rsvpPreview = document.getElementById('rsvpPreview');
+
+      const contacts = {
+        bride: { label: "Bride's Family", whatsappNumber: '2348108712733', phone: '08108712733' },
+        groom: { label: "Groom's Family", whatsappNumber: '2349026065192', phone: '09026065192' },
+      };
+
+      function buildRsvpMessage() {
+        const name = (guestNameInput && guestNameInput.value.trim()) || 'Guest';
+        const status = attendanceSelect ? attendanceSelect.value : 'Joyfully Attending';
+        const count = guestCountSelect ? guestCountSelect.value : '1 Guest';
+        const note = guestNoteInput ? guestNoteInput.value.trim() : '';
+
+        let text =
+          `Hello! RSVP for Abraham & Favour's Wedding (27th March 2027):\n` +
+          `Name: ${name}\n` +
+          `Status: ${status}\n` +
+          `Guests: ${count}`;
+
+        if (note) {
+          text += `\nBlessing/Note: ${note}`;
+        }
+        return text;
+      }
+
+      if (rsvpForm) {
+        rsvpForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = guestNameInput ? guestNameInput.value.trim() : '';
+          if (!name) {
+            showToast('Please enter your full name first.');
+            if (guestNameInput) guestNameInput.focus();
+            return;
+          }
+
+          const recipientKey = familyRecipientSelect ? familyRecipientSelect.value : 'bride';
+          const target = contacts[recipientKey] || contacts.bride;
+          const message = buildRsvpMessage();
+
+          if (rsvpPreview) {
+            rsvpPreview.textContent = message;
+            rsvpPreview.classList.remove('hidden');
+          }
+
+          const waUrl = `https://wa.me/${target.whatsappNumber}?text=${encodeURIComponent(message)}`;
+          window.open(waUrl, '_blank', 'noopener,noreferrer');
+          showToast(`Opening WhatsApp for ${target.label}...`);
+        });
+      }
+
+      if (copyRsvpBtn) {
+        copyRsvpBtn.addEventListener('click', () => {
+          const message = buildRsvpMessage();
+          if (rsvpPreview) {
+            rsvpPreview.textContent = message;
+            rsvpPreview.classList.remove('hidden');
+          }
+
+          try {
+            const helper = document.createElement('textarea');
+            helper.value = message;
+            helper.setAttribute('readonly', '');
+            helper.style.position = 'fixed';
+            helper.style.opacity = '0';
+            document.body.appendChild(helper);
+            helper.select();
+            const ok = document.execCommand('copy');
+            document.body.removeChild(helper);
+            showToast(ok ? 'RSVP message copied!' : 'Preview updated below.');
+          } catch (err) {
+            showToast('Preview updated below.');
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
